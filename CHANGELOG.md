@@ -4,6 +4,16 @@ This changelog summarises the key improvements, fixes, and features added to the
 
 ---
 
+## [3.2.5] - 2026-12-30
+
+### Fixed
+- **Get Support** on the plugin's dashboard went to an address that isn't ours
+  (weave.com.au). It now writes to support@weave.co.nz.
+
+### Changed
+- The Documentation card on the dashboard links to the guides at
+  help.weave.co.nz/notices/. It said "Coming Soon".
+
 ## [3.2.4] - 2026-11-26
 
 ### Fixed

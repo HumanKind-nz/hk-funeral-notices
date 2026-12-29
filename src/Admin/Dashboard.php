@@ -297,8 +297,8 @@ class Dashboard {
                                 </div>
                                 <div class="hkfn-help-content">
                                     <h4>Documentation</h4>
-                                    <p>Comprehensive guides for setting up and customizing your funeral notices.</p>
-                                    <span class="button button-secondary button-disabled">Coming Soon</span>
+                                    <p>Short guides to adding a notice, a livestream, a service sheet and more.</p>
+                                    <a href="https://help.weave.co.nz/notices/" target="_blank" rel="noopener" class="button button-secondary">Read the guides</a>
                                 </div>
                             </div>
                             <div class="hkfn-help-card">
@@ -308,7 +308,7 @@ class Dashboard {
                                 <div class="hkfn-help-content">
                                     <h4>Support</h4>
                                     <p>Get help with technical issues, customization, or feature requests.</p>
-                                    <a href="https://weave.com.au/support" target="_blank" class="button button-secondary">Get Support</a>
+                                    <a href="mailto:support@weave.co.nz?subject=Funeral%20notices" class="button button-secondary">Get Support</a>
                                 </div>
                             </div>
                             <div class="hkfn-help-card">
