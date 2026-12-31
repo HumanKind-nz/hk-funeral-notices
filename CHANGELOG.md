@@ -4,6 +4,15 @@ This changelog summarises the key improvements, fixes, and features added to the
 
 ---
 
+## [3.2.6] - 2027-01-01
+
+### Fixed
+- Uploading an image with the same name as a live page no longer changes that
+  page's address. The page was being renamed to end in `__trashed`. On sites
+  where notices sit under a page, every notice address changed with it.
+- Private pages no longer turn up in the site's public search and page lists
+  (the REST API). Staff who can read private pages still see them there.
+
 ## [3.2.5] - 2026-12-30
 
 ### Fixed

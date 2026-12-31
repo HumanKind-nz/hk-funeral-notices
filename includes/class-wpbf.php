@@ -21,9 +21,26 @@ function prefix_remove_pbf_metaboxes_funerals() {
 add_action( 'admin_head' , 'prefix_remove_pbf_metaboxes_funerals' );
 
 
-// Allow private pages in themer frontend
+// Let staff who can read private pages see them in builder REST lists.
+//
+// Only a query that asks for published posts, or doesn't ask for a status, is
+// widened. Never replace another status: on an upload WordPress looks for a
+// binned post using the same name, and when this answered with the live page
+// instead, WordPress renamed that page to "{slug}__trashed". An image called
+// funeral.jpg moved every notice on a site that way (3.2.6).
 add_action( 'pre_get_posts', function( $query ) {
-	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-		$query->set( 'post_status', array( 'private', 'publish' ) );
+	if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+		return;
 	}
-});
+
+	$status = array_filter( (array) $query->get( 'post_status' ) );
+	if ( $status && array( 'publish' ) !== array_values( $status ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'read_private_pages' ) ) {
+		return;
+	}
+
+	$query->set( 'post_status', array( 'private', 'publish' ) );
+} );
